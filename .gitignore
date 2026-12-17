@@ -1,0 +1,11 @@
+# Erzeugtes: Videos, Simulations-Cache, Vorschauen, Logs
+*.mp4
+cache/
+preview*/
+check/
+*.log
+# Fremdes Material (Vorbild-Videos, Code-Ausschnitte)
+referenz/
+# Python
+.venv/
+__pycache__/

@@ -22,6 +22,12 @@ An asteroid enters the atmosphere above the night side of the Earth, breaks into
 
 ![Asteroid burning up in the atmosphere, drawn in colored text](media/asteroid.webp)
 
+## Flight into Saturn's rings, seamless loop
+
+The camera starts with the whole planet, falls towards the A ring and ends up gliding between single chunks of ice, five orders of magnitude closer. Bands turn into grooves, grooves into clumps and clumps into rocks. Then a large chunk drifts past the lens and the whole planet is back behind it, so the 24 seconds repeat without a fade.
+
+![Flight from the whole of Saturn into its rings, drawn in colored text](media/saturn.webp)
+
 ## Up close
 
 At full resolution you can read the text. The words follow the story. The star is written in "red supergiant", the explosion in "supernova", which slowly turns into "neutron star". The galaxies go from "spiral galaxy" to "tidal tails" to "quasar".
@@ -34,6 +40,7 @@ At full resolution you can read the text. The words follow the story. The star i
 - `supernova.py` raymarches a volume: star surface, shock ring, nebula filaments, neutron star and jets, all driven by fixed time marks.
 - `galaxien.py` runs a one time simulation of two galaxy cores with dynamical friction and 104,000 test particles and caches it in `cache/` (about 1 GB). Every frame projects the particles and splats them onto the cell grid.
 - `asteroid.py` mixes techniques. Earth, atmosphere, city lights and stars are analytic, the rock is a raymarched SDF, the plasma head and the hot trails are analytic glow lines and the green trail is a volume twisted by wind shear. Three passes of the same asteroid overlap in time, which makes the loop seamless.
+- `saturn.py` is one camera move with an exponentially shrinking distance. Planet, rings and their shadows are analytic. The ring plane gains a new octave of noise as soon as a cell can resolve it. Close up, rays walk through three grids with at most one ice chunk per grid cell and hit exact polyhedra. The scene change happens in a frame that the large chunk covers completely.
 
 Frames render in parallel with `multiprocessing`, one process per CPU core minus one.
 
@@ -53,6 +60,7 @@ Still frames first, they take seconds and land in a preview folder together with
 .venv/bin/python galaxien.py --sim                       # once, about 2 minutes
 .venv/bin/python galaxien.py --preview 2 4.7 12 16.7 19
 .venv/bin/python asteroid.py --preview 0 3 5.5 6.65 8.5 11
+.venv/bin/python saturn.py --preview 0 6 9 11.6 15 19 22.7 23.1
 ```
 
 Full videos at 1920 × 1080 and 30 fps:
@@ -61,6 +69,7 @@ Full videos at 1920 × 1080 and 30 fps:
 .venv/bin/python supernova.py --out supernova.mp4   # about 14 minutes
 .venv/bin/python galaxien.py --out galaxien.mp4     # about 4 minutes
 .venv/bin/python asteroid.py --out asteroid.mp4     # about 24 minutes
+.venv/bin/python saturn.py --out saturn.mp4         # about 25 minutes with --jobs 5
 ```
 
 The times are from a 6 core desktop CPU (i5-10400F). `--start` and `--end` render only a part, `--jobs` sets the number of processes.

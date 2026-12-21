@@ -4,6 +4,18 @@ Space animations made of colored text. Every character cell on screen gets its o
 
 Nothing here is a filtered video. Each frame is computed from scratch in Python with numpy.
 
+## Black hole tears a star apart
+
+A blue star swings behind a black hole, where gravity bends its light into a second image. Then the tides pull it into a long thread. The gas falls back, winds up into a glowing disk and launches two jets, and the camera drops into the shadow until the screen is black. 24 second loop. The star is made of 200,000 particles on relativistic orbits. The braking of the returning gas, the colors, the disk pattern and the jets are artistic.
+
+![A star torn apart by a black hole, drawn in colored text](media/tidal_disruption.webp)
+
+## Flight into Saturn's rings, seamless loop
+
+The camera starts with the whole planet, falls towards the A ring and ends up gliding between single chunks of ice, five orders of magnitude closer. Bands turn into grooves, grooves into clumps and clumps into rocks. Then a large chunk drifts past the lens and the whole planet is back behind it, so the 24 seconds repeat without a fade.
+
+![Flight from the whole of Saturn into its rings, drawn in colored text](media/saturn.webp)
+
 ## Supernova to neutron star
 
 A star collapses, explodes into a glowing nebula and leaves a spinning neutron star with two jets behind. The camera finally flies into the remnant. 24 second loop, the excerpt below shows the collapse and the first jets.
@@ -21,18 +33,6 @@ Two spiral galaxies pass each other, throw out long tidal tails and merge. The m
 An asteroid enters the atmosphere above the night side of the Earth, breaks into six pieces and explodes as an airburst. A green glowing trail drifts away with the wind while the next rock already comes in. The last frame flows into the first, so the 12 seconds repeat without a visible cut.
 
 ![Asteroid burning up in the atmosphere, drawn in colored text](media/asteroid.webp)
-
-## Flight into Saturn's rings, seamless loop
-
-The camera starts with the whole planet, falls towards the A ring and ends up gliding between single chunks of ice, five orders of magnitude closer. Bands turn into grooves, grooves into clumps and clumps into rocks. Then a large chunk drifts past the lens and the whole planet is back behind it, so the 24 seconds repeat without a fade.
-
-![Flight from the whole of Saturn into its rings, drawn in colored text](media/saturn.webp)
-
-## Black hole tears a star apart
-
-A blue star swings behind a black hole, where gravity bends its light into a second image. Then the tides pull it into a long thread. The gas falls back, winds up into a glowing disk and launches two jets, and the camera drops into the shadow until the screen is black. 24 second loop. The star is made of 200,000 particles on relativistic orbits. The braking of the returning gas, the colors, the disk pattern and the jets are artistic.
-
-![A star torn apart by a black hole, drawn in colored text](media/tidal_disruption.webp)
 
 ## Up close
 

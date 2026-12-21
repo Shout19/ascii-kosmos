@@ -28,6 +28,12 @@ The camera starts with the whole planet, falls towards the A ring and ends up gl
 
 ![Flight from the whole of Saturn into its rings, drawn in colored text](media/saturn.webp)
 
+## Black hole tears a star apart
+
+A blue star swings behind a black hole, where gravity bends its light into a second image. Then the tides pull it into a long thread. The gas falls back, winds up into a glowing disk and launches two jets, and the camera drops into the shadow until the screen is black. 24 second loop. The star is made of 200,000 particles on relativistic orbits. The braking of the returning gas, the colors, the disk pattern and the jets are artistic.
+
+![A star torn apart by a black hole, drawn in colored text](media/tidal_disruption.webp)
+
 ## Up close
 
 At full resolution you can read the text. The words follow the story. The star is written in "red supergiant", the explosion in "supernova", which slowly turns into "neutron star". The galaxies go from "spiral galaxy" to "tidal tails" to "quasar".
@@ -41,6 +47,7 @@ At full resolution you can read the text. The words follow the story. The star i
 - `galaxien.py` runs a one time simulation of two galaxy cores with dynamical friction and 104,000 test particles and caches it in `cache/` (about 1 GB). Every frame projects the particles and splats them onto the cell grid.
 - `asteroid.py` mixes techniques. Earth, atmosphere, city lights and stars are analytic, the rock is a raymarched SDF, the plasma head and the hot trails are analytic glow lines and the green trail is a volume twisted by wind shear. Three passes of the same asteroid overlap in time, which makes the loop seamless.
 - `saturn.py` is one camera move with an exponentially shrinking distance. Planet, rings and their shadows are analytic. The ring plane gains a new octave of noise as soon as a cell can resolve it. Close up, rays walk through three grids with at most one ice chunk per grid cell and hit exact polyhedra. The scene change happens in a frame that the large chunk covers completely.
+- `sternriss.py` moves test particles on Schwarzschild orbits and caches them in `cache/` (about 1 GB). Light bending needs no ray marching through curved space: every ray stays in a plane through the hole, so one table per frame gives its path. Cells read the sky, star, disk and jets from that table, and particles use it in reverse to find their first and second image.
 
 Frames render in parallel with `multiprocessing`, one process per CPU core minus one.
 
@@ -61,6 +68,8 @@ Still frames first, they take seconds and land in a preview folder together with
 .venv/bin/python galaxien.py --preview 2 4.7 12 16.7 19
 .venv/bin/python asteroid.py --preview 0 3 5.5 6.65 8.5 11
 .venv/bin/python saturn.py --preview 0 6 9 11.6 15 19 22.7 23.1
+.venv/bin/python sternriss.py --sim                      # once, about 3 minutes
+.venv/bin/python sternriss.py --preview 2.7 5 8.5 13 17 21
 ```
 
 Full videos at 1920 × 1080 and 30 fps:
@@ -70,6 +79,7 @@ Full videos at 1920 × 1080 and 30 fps:
 .venv/bin/python galaxien.py --out galaxien.mp4     # about 4 minutes
 .venv/bin/python asteroid.py --out asteroid.mp4     # about 24 minutes
 .venv/bin/python saturn.py --out saturn.mp4         # about 25 minutes with --jobs 5
+.venv/bin/python sternriss.py --out sternriss.mp4   # about 13 minutes with --jobs 6
 ```
 
 The times are from a 6 core desktop CPU (i5-10400F). `--start` and `--end` render only a part, `--jobs` sets the number of processes.
